@@ -1,0 +1,50 @@
+{
+  "name": "tahub-hybrid-automation-template",
+  "version": "2.0.0",
+  "description": "TaHub end-to-end automation — Playwright + Appium Windows Driver + Cucumber TypeScript",
+  "main": "index.js",
+  "scripts": {
+    "build": "rimraf dist && tsc",
+    "format": "prettier --write \"**/*.{ts,tsx,css,html}\" ",
+    "report": "open reports/report.html",
+    "steps-usage": "cucumber-js features/**/*.feature --dry-run",
+    "test": "cucumber-js --tags @Regression & node ./htmlReportGenerator.cjs",
+    "test:websample": "cucumber-js --profile websample & node ./htmlReportGenerator.cjs websample",
+    "test:desktopsample": "cucumber-js --profile desktopsample & node ./htmlReportGenerator.cjs desktopsample",
+    "test:websample:edge": "cross-env DEFAULT=edge cucumber-js --profile websample & node ./htmlReportGenerator.cjs websample edge",
+    "test:desktopsample:edge": "cross-env DEFAULT=edge cucumber-js --profile desktopsample & node ./htmlReportGenerator.cjs desktopsample edge",
+    "test:example": "cucumber-js --profile example & node ./htmlReportGenerator.cjs example",
+    "test:parallel": "cucumber-js --parallel=2",
+    "coverage": "node src/scripts/coverageReport.cjs",
+    "allure":"allure serve reports/allure-results"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@playwright/test": "1.64.1",
+    "chalk": "4.1.2",
+    "cucumber-html-reporter": "7.2.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "@cucumber/html-formatter": "24.2.0",
+    "@cucumber/messages": "34.2.1",
+    "@types/node": "20.19.0",
+    "@types/pg": "^8.23.1",
+    "allure-cucumberjs": "2.8.1",
+    "appium": "3.8.0",
+    "appium-windows-driver": "6.3.1",
+    "axios": "1.20.0",
+    "cross-env": "10.1.0",
+    "dotenv": "^16.4.5",
+    "moment": "^2.31.0",
+    "prettier": "3.9.10",
+    "rimraf": "5.0.5",
+    "ts-node": "10.9.2",
+    "typescript": "6.0.3"
+  }
+}

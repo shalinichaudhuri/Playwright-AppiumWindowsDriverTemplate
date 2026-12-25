@@ -1,0 +1,62 @@
+name: UI Automation
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Cucumber tag expression (e.g. @regression)'
+        required: true
+        default: '@regression'
+      workspace:
+        description: 'Workspace name (matches env/<Workspace>/)'
+        required: true
+        default: 'ExampleWorkspace'
+      environment:
+        description: 'Environment suffix (matches .env.<ENV>)'
+        required: true
+        default: 'DEV'
+      execution_key:
+        description: 'Optional Xray execution key'
+        required: false
+
+jobs:
+  test:
+    # Replace with the label of your self-hosted Windows runner
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 120
+    env:
+      WORKSPACE: ${{ inputs.workspace }}
+      ENV: ${{ inputs.environment }}
+      ExecutionKey: ${{ inputs.execution_key }}
+      TAHUB_USERNAME: ${{ secrets.TAHUB_USERNAME }}
+      TAHUB_PASSWORD: ${{ secrets.TAHUB_PASSWORD }}
+      AWD_USERNAME: ${{ secrets.AWD_USERNAME }}
+      AWD_PASSWORD: ${{ secrets.AWD_PASSWORD }}
+      XRAY_CLIENT_ID: ${{ secrets.XRAY_CLIENT_ID }}
+      XRAY_CLIENT_SECRET: ${{ secrets.XRAY_CLIENT_SECRET }}
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npx cucumber-js --tags "${{ inputs.tag }}"
+        continue-on-error: true
+
+      - name: Generate HTML report
+        if: always()
+        run: node ./htmlReportGenerator.cjs
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/

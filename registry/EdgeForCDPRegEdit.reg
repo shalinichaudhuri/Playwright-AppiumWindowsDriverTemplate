@@ -1,0 +1,4 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\MSEdgeHTM\shell\open\command]
+@="\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --remote-debugging-port=9221 --user-data-dir=\"C:\\dev\\EdgeforCDP\\UserData\" --single-argument %1"
